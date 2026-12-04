@@ -1,0 +1,36 @@
+cmake_minimum_required(VERSION 3.20)
+project(simcity_sdl3 C)
+set(CMAKE_C_STANDARD 11)
+set(CMAKE_C_STANDARD_REQUIRED ON)
+set(CMAKE_C_EXTENSIONS OFF)
+if(NOT CMAKE_BUILD_TYPE AND NOT CMAKE_CONFIGURATION_TYPES)
+  set(CMAKE_BUILD_TYPE RelWithDebInfo)
+endif()
+if(MSVC)
+  add_compile_options(/W3)
+  add_compile_definitions(_CRT_SECURE_NO_WARNINGS)
+else()
+  add_compile_options(-Wall -Wextra -Wno-unused-parameter)
+endif()
+
+# The simulation and the file decoders do not depend on SDL.
+add_library(simcore STATIC
+  src/assets.c src/config.c src/music.c src/rng.c src/sim.c src/zone.c src/traffic.c src/scan.c
+  src/eval.c src/disaster.c src/sprite.c src/tools.c src/terrain.c src/city.c src/message.c)
+target_include_directories(simcore PUBLIC src)
+if(UNIX)
+  target_link_libraries(simcore PUBLIC m)
+endif()
+
+find_package(SDL3 CONFIG)
+if(SDL3_FOUND)
+  add_executable(simcity src/main.c src/ui.c src/audio.c)
+  target_link_libraries(simcity PRIVATE simcore SDL3::SDL3)
+else()
+  message(WARNING "SDL3 not found: building only the simulation core and its tests")
+endif()
+
+enable_testing()
+add_executable(test_sim tests/test_sim.c)
+target_link_libraries(test_sim PRIVATE simcore)
+add_test(NAME sim COMMAND test_sim)

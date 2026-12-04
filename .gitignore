@@ -1,0 +1,41 @@
+# Original game data is copyrighted: keep it local, never commit it.
+Original_IBM/
+*.IMA
+*.ima
+*.PGF
+*.PPF
+*.PSN
+*.PSF
+*.V4
+*.CTY
+*.cty
+extracted/
+.DS_Store
+
+# Build output
+build/
+
+# Python caches
+__pycache__/
+*.pyc
+
+# Generated images, sounds and binaries can contain game art or code
+*.NEX
+*.nex
+*.bin
+*.rel
+*.png
+*.wav
+*.voc
+*.VOC
+*.xmi
+*.XMI
+*.ptf
+*.PTF
+*.cim
+*.CIM
+*.zip
+*.ZIP
+*.EXE
+*.exe
+lst*/
