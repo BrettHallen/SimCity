@@ -11,7 +11,7 @@
 #include <string.h>
 typedef uint8_t u8; typedef uint16_t u16;
 static u8 pg[224][8192], rom[8192], mmu[8], nr[256];
-static u8 A,F,B,C,D,E,H,L,IXH,IXL; static u16 pc, sp; static u16 BC2,DE2,HL2,AF2;
+static u8 A,F,B,C,D,E,H,L,IXH,IXL,IYH,IYL; static int idx; static u16 pc, sp; static u16 BC2,DE2,HL2,AF2;
 static unsigned long long T, rd; static int iff;
 static u8 sel, pal[512], clip[4], l2on; static int pali, clipi, palhalf; static char keyheld;
 enum { CF=1,NF=2,PF=4,HF=16,ZF=64,SF=128 };
@@ -82,10 +82,31 @@ static void ed(void){
     if(o==0x44){u8 v=A;A=0;alu(2,v);T+=8;return;}
     die("ed",o);
 }
+static u16 gix(void){return IXH<<8|IXL;} static void six(u16 v){IXH=v>>8;IXL=(u8)v;}
+static void idxop(u8 o){
+    int y=o>>3&7,z=o&7;
+    if(o==0xE1){six(pop());T+=10;return;} if(o==0xE5){push(gix());T+=11;return;} if(o==0x21){six(f16());T+=10;return;}
+    if(o==0x2A){six(r16(f16()));T+=16;return;} if(o==0x22){w16(f16(),gix());T+=16;return;}
+    if(o==0x23){six(gix()+1);T+=6;return;} if(o==0x2B){six(gix()-1);T+=6;return;}
+    if((o&0xCF)==0x09){int p=o>>4&3;addhl(p==2?gix():rp(p),1);T+=11;return;}
+    if(o==0x36){u16 a=gix()+(int8_t)f8();w8(a,f8());T+=15;return;}
+    if(o==0x34||o==0x35){u16 a=gix()+(int8_t)f8();u8 v=r8(a),n=o&1?v-1:v+1;F=(F&CF)|sz(n);w8(a,n);T+=19;return;}
+    if(o>=0x40&&o<0x80&&z==6&&y!=6){u16 a=gix()+(int8_t)f8();put(y,r8(a),0);T+=15;return;}
+    if(o>=0x70&&o<0x78&&z!=6){u16 a=gix()+(int8_t)f8();w8(a,get(z,0));T+=15;return;}
+    if((o&0xC7)==0x86){u16 a=gix()+(int8_t)f8();alu(y,r8(a));T+=15;return;}
+    if(o>=0x40&&o<0x80&&z!=6&&y!=6){T+=4;put(y,get(z,1),1);return;}
+    if(o>=0x80&&o<0xC0&&z!=6){T+=4;alu(y,get(z,1));return;}
+    if(o==0x26||o==0x2E){put(y,f8(),1);T+=7;return;}
+    if(o==0x24||o==0x25||o==0x2C||o==0x2D){u8 v=get(y,1),n=o&1?v-1:v+1;F=(F&CF)|sz(n);put(y,n,1);T+=4;return;}
+    die("index",o);
+}
 static void step(void){
-    u8 o=f8(); int ix=0;
-    if(o==0xDD){ix=1;T+=4;o=f8();
-        if(!((o>=0x40&&o<0x80&&(o&7)!=6&&(o>>3&7)!=6)||(o&0xC6)==0x84||o==0x26||o==0x2E||o==0x24||o==0x25||o==0x2C||o==0x2D)) die("dd",o); }
+    u8 o=f8(); int ix=0; idx=0;
+    if(o==0xDD||o==0xFD){
+        if(o==0xFD){u8 t=IXH;IXH=IYH;IYH=t;t=IXL;IXL=IYL;IYL=t;}
+        T+=4; u8 q=f8(); idxop(q);
+        if(o==0xFD){u8 t=IXH;IXH=IYH;IYH=t;t=IXL;IXL=IYL;IYL=t;}
+        return; }
     if(o==0x76)die("halt",o);
     if(o>=0x40&&o<0x80){T+=4;put(o>>3&7,get(o&7,ix),ix);return;}
     if(o>=0x80&&o<0xC0){T+=4;alu(o>>3&7,get(o&7,ix));return;}
@@ -136,6 +157,11 @@ int main(int n,char**v){
         else if(!strcmp(v[i],"shot"))shot(v[++i]);
         else if(!strcmp(v[i],"time")){int a=label(v[2],v[i+1]),b=label(v[2],v[i+2]);while(pc!=a)step();unsigned long long t=T,r=rd;while(pc!=b)step();char s[80];snprintf(s,80,"%s..%s",v[i+1],v[i+2]);cost(s,T-t,rd-r);i+=2;}
         else if(!strcmp(v[i],"peek"))printf("%s = %d\n",v[i+1],*at(label(v[2],v[i+1]))),i++;
+        else if(!strcmp(v[i],"loadp")||!strcmp(v[i],"dumpp")){int w=v[i][0]=='l',p=atoi(v[i+1]),off=atoi(v[i+2]),len=atoi(v[i+3]);FILE*g=fopen(v[i+4],w?"rb":"wb");if(!g)return 3;
+            for(int k=0;k<len;k++){u8*q=&pg[p+(off+k)/8192][(off+k)%8192];if(w)*q=(u8)fgetc(g);else fputc(*q,g);}fclose(g);i+=4;}
+        else if(!strcmp(v[i],"loadv")||!strcmp(v[i],"dumpv")){int w=v[i][0]=='l',a=label(v[2],v[i+1]),len=atoi(v[i+2]);FILE*g=fopen(v[i+3],w?"rb":"wb");if(!g)return 3;
+            for(int k=0;k<len;k++){if(w)*at(a+k)=(u8)fgetc(g);else fputc(*at(a+k),g);}fclose(g);i+=3;}
+        else if(!strcmp(v[i],"slot")){nextreg(0x50+atoi(v[i+1]),(u8)atoi(v[i+2]));i+=2;}
         else if(!strcmp(v[i],"call")){u16 p=pc,s=sp;push(0xFFFF);pc=label(v[2],v[++i]);unsigned long long t=T,r=rd;while(pc!=0xFFFF)step();cost(v[i],T-t,rd-r);pc=p;sp=s;}
         else return 2; }
 }

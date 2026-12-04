@@ -329,85 +329,6 @@ dt_c1:      ldi                         ; 8 pixels down one column
             inc d
             ret
 
-; ---- timing samples for the feasibility doc (hand-written Z80; the test harness calls them)
-; one 5-point smooth of 60x50 bytes, 8000h -> 4000h, interior cells
-bench_smooth:
-            ld hl, $8000 + 51
-            ld de, $4000 + 51
-            ld b, 58
-bs_col:     push bc
-            ld b, 48
-bs_cell:    push bc
-            push de
-            ld e, (hl)
-            ld d, 0
-            push hl
-            dec hl
-            ld a, (hl)
-            inc hl
-            inc hl
-            add a, (hl)
-            jp nc, bs_1
-            inc d
-bs_1:       add a, e
-            jp nc, bs_2
-            inc d
-bs_2:       ld e, a
-            ld bc, 49
-            add hl, bc
-            ld a, (hl)
-            or a
-            ld bc, $FF9C
-            add hl, bc
-            add a, (hl)
-            jp nc, bs_3
-            inc d
-bs_3:       add a, e
-            jp nc, bs_4
-            inc d
-bs_4:       srl d
-            rra
-            srl d
-            rra
-            pop hl
-            inc hl
-            pop de
-            ld (de), a
-            inc de
-            pop bc
-            djnz bs_cell
-            inc hl
-            inc hl
-            inc de
-            inc de
-            pop bc
-            dec b
-            jp nz, bs_col
-            ret
-; walk all 12,000 cells and sort each into "nothing" or "has a handler"
-bench_scan: ld hl, MAPBASE
-            ld bc, 12000
-            ld de, 0
-bn_cell:    ld a, (hl)
-            inc hl
-            or (hl)
-            jp z, bn_next
-            ld a, (hl)
-            and 3
-            jp nz, bn_work
-            dec hl
-            ld a, (hl)
-            inc hl
-            cp 48
-            jp c, bn_next
-bn_work:    inc de
-bn_next:    inc hl
-            dec bc
-            ld a, b
-            or c
-            jp nz, bn_cell
-            ret
-
 cam_x:      db 0
 cam_y:      db 0
 frame:      db 0
@@ -415,4 +336,7 @@ held:       db 0
 tx:         db 0
 ty:         db 0
 cell:       dw 0
+#include "sim.asm"
+#include "mapscan.asm"
+#include "../build/tables.asm"
 code_end:

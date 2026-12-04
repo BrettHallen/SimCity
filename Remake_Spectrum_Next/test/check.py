@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Runs build/SIMCITY.NEX in test/nextmodel.c and compares the screen, pixel for pixel,
+"""Runs build/sd/SIMCITY/SIMCITY.NEX in test/nextmodel.c and compares the screen, pixel for pixel,
 with the map drawn directly from the converted files. Writes build/shots/*.png"""
 import subprocess, sys
 from pathlib import Path
@@ -21,7 +21,7 @@ fails = 0
 def run(name, n, script):
     global fails
     ppm = S / (name + ".ppm")
-    o = subprocess.run([B / "nextmodel", B / "SIMCITY.NEX", B / "main.map", *script.split(), "shot", ppm, "peek", "cam_x", "peek", "cam_y"],
+    o = subprocess.run([B / "nextmodel", B / "sd/SIMCITY/SIMCITY.NEX", B / "main.map", *script.split(), "shot", ppm, "peek", "cam_x", "peek", "cam_y"],
                        capture_output=True, text=True)
     if o.returncode: print(name, "FAILED", o.stderr); fails += 1; return
     v = dict(l.split(" = ") for l in o.stdout.splitlines() if " = " in l); cx, cy = int(v["cam_x"]), int(v["cam_y"])
@@ -37,6 +37,6 @@ for k in "QAOP": run("far_" + k, 2, f"run 20 key 2 run 20 key {k} run 250 nokey 
 run("diagonal", 2, "run 20 key 2 run 20 key P run 37 key A run 41 key O run 13 key Q run 9 nokey run 4")
 run("corner", 2, "run 20 key 2 run 20 key O run 250 key Q run 250 nokey run 4")
 run("timings", 1, "time full_draw full_done run 20 key P time frame_start frame_end time frame_start frame_end key A time frame_start frame_end time frame_start frame_end nokey run 4")
-o = subprocess.run([B / "nextmodel", B / "SIMCITY.NEX", B / "main.map", *"run 20 key 2 run 20 call bench_scan call bench_smooth".split()], capture_output=True, text=True)
+o = subprocess.run([B / "nextmodel", B / "sd/SIMCITY/SIMCITY.NEX", B / "main.map", *"run 20 key 2 run 20 call bench_scan call bench_smooth".split()], capture_output=True, text=True)
 print(o.stdout, o.stderr)
 sys.exit(fails > 0)

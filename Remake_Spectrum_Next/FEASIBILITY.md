@@ -1,6 +1,6 @@
 # SimCity on the ZX Spectrum Next: can it work?
 
-**Yes, it looks possible.** Memory and drawing both fit. The main risk is the speed of the simulation, because it has not been compiled for the Next yet.
+**Yes, it looks possible.** Memory and drawing both fit. The main risk is the speed of the simulation. The parts ported so far use about three quarters of the one-second budget on average (up to about 0.9 s with slower memory).
 
 Each number below is labelled:
 - **Measured**: from the prototype, run in our own small model of the Next (`test/nextmodel.c`). No real Next or standard Next emulator has been used.
@@ -45,7 +45,7 @@ Animated tiles will need extra drawing each frame. That cost is not measured.
 | Tiles | 60 KB |
 | Map | 24 KB |
 | Other simulation data | about 36 KB (counted) |
-| Simulation code | 60-100 KB (estimate: 40 KB on a Mac, and Z80 code is usually bigger) |
+| Simulation code | unknown until it is all written (all seven parts so far, with tables and data, are about 13 KB) |
 | Sprites, sounds, screens, text | not added up yet |
 
 The Next has 1 MB, or 2 MB when expanded. The prototype uses 8 KB pages up to number 63, so it fits an unexpanded Next.
@@ -66,22 +66,29 @@ The simulation would keep the map in slots 2-4 and swap its code and data throug
 
 The remake's fastest normal setting (speed 3) does one simulation step per second. That is the target. The remake also has a faster setting (about 10 steps a second), which is unlikely to be reached.
 
-| Hand-written Z80 sample (measured) | No wait states | One extra cycle per read |
-|---|---|---|
-| Walk the 12,000 map cells and skip the empty ones | 44 ms | 56 ms |
-| One smoothing pass over a 60x50 grid (interior only) | 28 ms | 34 ms |
+Seven parts of the simulation are now in Z80 assembly (`src/sim.asm`). `test/simcheck.py` compares the first six with the C remake on the 8 scenarios, at 0, 60 and 300 steps in (disasters off): 144 cases, no differences. Power also has 200 made-up maps (some short of power), with no differences. As a check on the test itself, I broke the assembly on purpose in 7 ways. It caught 6. The seventh (a signed shift) made no difference in those cases, which probably never go negative there.
 
-The simulation uses five of those smoothing passes when all its scans run: three for population density and two for pollution. At speed 3 those scans run only every 3 to 6 steps.
+Slowest case seen (measured):
 
-The scenarios have 5,000-6,500 cells needing work (Dullsville has 416), and 240-430 zones (Dullsville has 31). Zone work, traffic searches and power are not measured.
+| Part | No wait states | One extra cycle per memory read | How often at speed 3 |
+|---|---|---|---|
+| Power | 90 ms (was 498) | 110 ms (was 618) | every step |
+| Pollution, land value, terrain | 266 ms | 330 ms | every 3 steps |
+| Population density | 137 ms | 170 ms | every 5 steps |
+| Crime | 59 ms | 72 ms | every 4 steps |
+| Fire cover | 11 ms | 13 ms | every 6 steps |
+| Traffic fading | 7 ms | 9 ms | every step |
+| MapScan (growth, traffic, roads, fire) | 510 ms | 635 ms | every step |
 
-My estimate: about 0.3-0.5 s per full step in hand-written code, and 1-2 s in compiled C. So C might miss the target unless the slow loops are in assembly. The step also has to be cut into small slices so scrolling stays smooth.
+Slowest made-up map for power: 212 ms (260 ms with the extra cycle).
 
-### Porting the C code
+With MapScan added, the total if everything falls in one step is about 1.08 s (1.34 s with the extra cycle), over the one-second target. Averaged over steps it is about 0.74 s (0.92 s), under it. These add up each part's worst case, so real steps are usually quicker. Spreading the heavy scans over different steps would avoid the 1.08 s peak.
 
-- `int` is 32 bits on the Mac but 16 bits on the Z80 in z88dk. Several sums would overflow, for example `NuclearPop * 2000` above 16 plants, `PolicePop * 100` above 327 stations, and `PolicePercent * 65536` always. They need `int32_t` casts.
-- The code uses floating point for growth, taxes and scores. That is slow on a Z80 but rare: valves are worked out every second step.
-- `city.c` uses one 64-bit sum, easily rewritten.
+MapScan (`src/mapscan.asm`) is checked by `test/mapcheck.py`: 696 cases, no differences in the map, overlays, counts, sprites or random numbers. 56 are scenarios as they run, 600 are made-up trouble (fires, floods, bridges, all the buildings) and 40 are meltdowns. I broke it on purpose in 15 ways. The tests (a smaller run of 156 cases) caught 12. Of the other three, one can never matter (the traffic list never gets that long). The other two are not well covered: the pollution limit for new homes, and where a ship starts along the bottom edge.
+
+The power scan borrows the Z80's stack register, so interrupts must be off while it runs. It also needs three 8 KB pages of scratch space.
+
+Not yet ported: the step loop, taxes and budget, evaluation, sprite movement, disasters, messages, city loading and the building tools. Their speed is unknown.
 
 ## Sound, sprites and controls (from general Next knowledge, not tested)
 
@@ -91,11 +98,10 @@ My estimate: about 0.3-0.5 s per full step in hand-written code, and 1-2 s in co
 
 ## Tools
 
-`zxbasm` (already installed) assembles the prototype. It does not compile C. z88dk is not installed, and neither is a Next emulator.
+Everything is in Z80 assembly, built with `zxbasm` (already installed), as Brett chose. z88dk is not used. No Next emulator is installed, so the checks use our own model.
 
 ## Recommended next steps
 
-1. Run `build/SIMCITY.NEX` on a real Next.
-2. Install z88dk and compile the simulation core with it. That settles the biggest unknown, its speed.
-3. Move the slow loops to assembly, as in step 2's measurements.
-4. Add sprites, sound and controls.
+1. Run `build/sd/SIMCITY/SIMCITY.NEX` on a real Next, to settle the wait states.
+2. Port the step loop, taxes and evaluation, then run a city in the model for years and compare.
+3. Add sprites, sound and controls.
