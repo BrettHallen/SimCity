@@ -127,12 +127,3 @@ If your copy has no files for an option, the program falls back to another choic
 The remake has the original's Edit, Maps, Graphs, Budget and Evaluation windows and a terrain editor (Ctrl-T). Controls, the source layout and known gaps are in [Remake_SDL3/README.md](Remake_SDL3/README.md).
 
 **Note:** `--choose-data` and System > Save options rewrite whichever `simcity.ini` is in use. If that is the repository's copy, your local game path ends up in a tracked file. Check `git diff Remake_SDL3/simcity.ini` before committing.
-
-## Keeping game data out of git
-
-`.gitignore` covers:
-- `Original_IBM/` and disk images (`*.IMA`);
-- all game data extensions (`*.PGF`, `*.PPF`, `*.PSN`, `*.PSF`, `*.V4`, `*.CTY`, `*.PTF`, `*.VOC`, `*.XMI`, `*.CIM`);
-- programs and archives (`*.EXE`, `*.ZIP`);
-- generated output that can hold game art, sound or code (`*.png`, `*.wav`, `*.bin`, `*.rel`, `*.NEX`, `lst*/`);
-- `build/` and Python caches. Unpacked EXE images used by `tools/re` belong in a git-ignored scratch folder too. Before committing, check that `git status` shows no game files.
