@@ -670,14 +670,24 @@ bool assets_load(Assets *a, const GameFiles *fs, const Options *opt, char *err, 
     }
     if (!ok) { free(art.buf); assets_free(a); return false; }
     const uint32_t *sp = fmt == F_MCGA ? art.pal : fmt == F_CEGA ? ega : std;
-    const char *sg = o->classic_screens ? "CLASSIC" : fmt == F_MCGA ? "V110" : "BASE";
-    snprintf(name, sizeof name, "%sNTRO.PPF", layout[fmt].prefix);
-    if (o->mode == GFX_VGA && files_find(fs, "CVGANTRO.PPF")) load_screen(fs, "CVGANTRO.PPF", "CLASSIC", fmt, std, &a->intro, &a->intro_new);
-    else load_screen(fs, name, sg, fmt, sp, &a->intro, &a->intro_new);
-    snprintf(name, sizeof name, "%sSCEN.PPF", layout[fmt].prefix);
-    load_screen(fs, name, sg, fmt, sp, &a->scenario, &a->scenario_new);
-    a->intro_mode = a->scenario_mode = o->mode;
-    if (o->mode == GFX_VGA && !a->intro_new) a->intro_mode = GFX_CEGA;
+    /* The title and scenario screens may use another mode than the game. */
+    if (o->title < 0 || o->title > GFX_COUNT) o->title = 0;
+    int tmode = o->title ? o->title - 1 : o->mode, tf = mode_format[tmode];
+    const uint32_t *tp = tf == F_CEGA ? ega : std;
+    Art mp = {0};
+    if (tf == F_MCGA) {
+        if (fmt == F_MCGA) tp = art.pal;
+        else if (art_open_base(&mp, files_find(fs, "MCGADAT.PGF"), F_MCGA, std)) tp = mp.pal;
+    }
+    const char *sg = o->classic_screens ? "CLASSIC" : tf == F_MCGA ? "V110" : "BASE";
+    snprintf(name, sizeof name, "%sNTRO.PPF", layout[tf].prefix);
+    if (tmode == GFX_VGA && files_find(fs, "CVGANTRO.PPF")) load_screen(fs, "CVGANTRO.PPF", "CLASSIC", tf, std, &a->intro, &a->intro_new);
+    else load_screen(fs, name, sg, tf, tp, &a->intro, &a->intro_new);
+    snprintf(name, sizeof name, "%sSCEN.PPF", layout[tf].prefix);
+    load_screen(fs, name, sg, tf, tp, &a->scenario, &a->scenario_new);
+    free(mp.buf);
+    a->intro_mode = a->scenario_mode = tmode;
+    if (tmode == GFX_VGA && !a->intro_new) a->intro_mode = GFX_CEGA;
     if (!a->intro.px) { load_screen(fs, "CEGANTRO.PPF", sg, F_CEGA, ega, &a->intro, &a->intro_new); a->intro_mode = GFX_CEGA; }
     if (!a->scenario.px) { load_screen(fs, "CEGASCEN.PPF", sg, F_CEGA, ega, &a->scenario, &a->scenario_new); a->scenario_mode = GFX_CEGA; }
     bool unused;

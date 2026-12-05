@@ -39,6 +39,7 @@ typedef struct {
     bool green_monster;          /* v1.02 instead of v1.07 */
     bool sets_v110;              /* graphics sets from v1.10 instead of Classic */
     bool classic_screens;        /* title and scenario screens from Classic */
+    int title;                   /* mode of the title and scenario screens: 0 = the game's mode, else GFX_x + 1 */
 } Options;
 
 #define MSG_MAX 46

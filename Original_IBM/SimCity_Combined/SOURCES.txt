@@ -1,0 +1,113 @@
+Where each file came from. Built by tools/make_combined.py.
+Columns: file, bytes, MD5, source, why
+
+base/BERN.PSN                 8946  3359940a0994b892b07ea46c3a1258c9  SimCity_v1.07/Extracted_Files/BERN.PSN                         scenarios (the same in every version)
+base/BOSTON.PSN              11030  2ef815676675e0f79f4d138f0e185433  SimCity_v1.07/Extracted_Files/BOSTON.PSN                       scenarios (the same in every version)
+base/CEGADAT.PGF             90675  b5e0329343f15d3bdf2786ca1d2ee264  SimCity_v1.07/Extracted_Files/CEGADAT.PGF                      v1.07 art (red monster)
+base/CEGANTRO.PPF            22799  6c518452bf99dee8c5533687f91049e8  SimCity_v1.07/Extracted_Files/CEGANTRO.PPF                     v1.07 title and scenario screens
+base/CEGASCEN.PPF            24849  70fed7f5be32da93849cad83f0666c9b  SimCity_v1.07/Extracted_Files/CEGASCEN.PPF                     v1.07 title and scenario screens
+base/CGADAT.PGF              18063  3cf5a3fae5faa8f3ce4a696d5b80b967  SimCity_v1.07/Extracted_Files/CGADAT.PGF                       v1.07 art (red monster)
+base/CGANTRO.PPF              4019  1fc5765a901e4617bb3a6e07e5762e11  SimCity_v1.07/Extracted_Files/CGANTRO.PPF                      v1.07 title and scenario screens
+base/CGASCEN.PPF              6004  6b03ae14cfd74ca0ddd377c4a6f7d116  SimCity_v1.07/Extracted_Files/CGASCEN.PPF                      v1.07 title and scenario screens
+base/DETROIT.PSN             10086  dc10f26d3fe4648c6cf08acfde3925d0  SimCity_v1.07/Extracted_Files/DETROIT.PSN                      scenarios (the same in every version)
+base/DULLSVIL.PSN             6281  5917064df092f4ba21b6b966b564efa8  SimCity_v1.07/Extracted_Files/DULLSVIL.PSN                     scenarios (the same in every version)
+base/HAMBURG.PSN             10639  fac5ca3f27e7013682dab828524f9970  SimCity_v1.07/Extracted_Files/HAMBURG.PSN                      scenarios (the same in every version)
+base/MONODAT.PGF             37304  6767e3d9deb7003987d007cfe62e6537  SimCity_v1.07/Extracted_Files/MONODAT.PGF                      v1.07 art (red monster)
+base/MONONTRO.PPF             6453  835dde058204f363404a4cdf00a8d444  SimCity_v1.07/Extracted_Files/MONONTRO.PPF                     v1.07 title and scenario screens
+base/MONOSCEN.PPF             9054  896c35110694b0f414519f5b51801140  SimCity_v1.07/Extracted_Files/MONOSCEN.PPF                     v1.07 title and scenario screens
+base/RIO.PSN                 10379  8355ca6d2dabafefb9696d2be2c04f99  SimCity_v1.07/Extracted_Files/RIO.PSN                          scenarios (the same in every version)
+base/SANFRAN.PSN              9328  4715b837db1ae8ef2b800276e8ec9cd7  SimCity_v1.07/Extracted_Files/SANFRAN.PSN                      scenarios (the same in every version)
+base/SEGADAT.PGF             35709  3a45ba205f2f64a648024d04d00f5243  SimCity_v1.07/Extracted_Files/SEGADAT.PGF                      v1.07 art (red monster)
+base/SEGANTRO.PPF             8872  3c0b061d0f1c1b75e32fc924f48d80d3  SimCity_v1.07/Extracted_Files/SEGANTRO.PPF                     v1.07 title and scenario screens
+base/SEGASCEN.PPF            14762  a54606e140a7b294761f24dc1fa965b0  SimCity_v1.07/Extracted_Files/SEGASCEN.PPF                     v1.07 title and scenario screens
+base/SIMCITY.EXE            191845  895e3fe933dedf161732bc011bc9a030  SimCity_v1.07/Extracted_Files/SIMCITY.EXE                      messages and EGA palette
+base/SOUNDDAT.PSF            17819  e7208270ab9d1cba49b698002e249fb9  SimCity_v1.07/Extracted_Files/SOUNDDAT.PSF                     v1.07 sounds (undamaged)
+base/TDYDAT.PGF              31604  ddd73711a3a5d65cdf16e0117fe81e50  SimCity_v1.07/Extracted_Files/TDYDAT.PGF                       v1.07 art (red monster)
+base/TDYNTRO.PPF              7410  bd2d62efff98c6431de2323eaf337a99  SimCity_v1.07/Extracted_Files/TDYNTRO.PPF                      v1.07 title and scenario screens
+base/TDYSCEN.PPF              9248  702c544f65afda54199fa2883d4fecfe  SimCity_v1.07/Extracted_Files/TDYSCEN.PPF                      v1.07 title and scenario screens
+base/TOKYO.PSN                9846  4eedb2398009196e483c27030d9f2d03  SimCity_v1.07/Extracted_Files/TOKYO.PSN                        scenarios (the same in every version)
+classic/ASIACEGA.PGF        101221  64fcee4b74be055af9138e18b2681fa4  SimCity_Classic_v2.00/Files/CEGA/ASIACEGA.PGF                  graphics set
+classic/ASIAMCGA.PGF         44606  70479a43d96b6a87ef611c3b1d756adb  SimCity_Classic_v2.00/Files/MCGA/ASIAMCGA.PGF                  graphics set
+classic/ASIAMONO.PGF         37534  2b718c4a4c55fad0494f5944bc8859cd  SimCity_Classic_v2.00/Files/MONO/ASIAMONO.PGF                  graphics set
+classic/ASIA_MSG.PTF          4608  5725d25b2ecb159bd4c92f93321a932f  SimCity_Classic_v2.00/Files/DATA/ASIA_MSG.PTF                  game text
+classic/BULLLOOP.VOC          1857  93e78eadcae30f443e3ca6cf540f5c47  SimCity_Classic_v2.00/Files/DATA/BULLLOOP.VOC                  Sound Blaster sound
+classic/CEGANTRO.PPF         40531  54ec9a09c73930e6385f72b218f7ad30  SimCity_Classic_v2.00/Files/CEGA/CEGANTRO.PPF                  redrawn screens
+classic/CEGASCEN.PPF         34432  4a5c2c51b9b0b74cd0c247b917e207ac  SimCity_Classic_v2.00/Files/CEGA/CEGASCEN.PPF                  redrawn screens
+classic/CEGATBAR.PGF          1701  87cfa00d14e1cb2e9e8f316f16553807  SimCity_Classic_v2.00/Files/CEGA/CEGATBAR.PGF                  terrain editor toolbar
+classic/CEGATE.PPF           31020  bfe0171bb8c484704a315c657e47e010  SimCity_Classic_v2.00/Files/CEGA/CEGATE.PPF                    redrawn screens
+classic/COPTER.VOC           13274  43cf3fed6d8e1aba726f8539b3ec3365  SimCity_Classic_v2.00/Files/DATA/COPTER.VOC                    Sound Blaster sound
+classic/CVGANTRO.PPF         54719  2aba12fbed3ed4277cfbaf929ed4e948  SimCity_Classic_v2.00/Files/CEGA/CVGANTRO.PPF                  redrawn screens
+classic/EXPLODE.VOC          12769  6e5a4b0401fe534765a871598feb2164  SimCity_Classic_v2.00/Files/DATA/EXPLODE.VOC                   Sound Blaster sound
+classic/FEURCEGA.PGF        110634  d77126a9b9efd4bcc229c584c5a7526e  SimCity_Classic_v2.00/Files/CEGA/FEURCEGA.PGF                  graphics set
+classic/FEURMCGA.PGF         50131  be4abda61ec25fd911228eac35f1b3fd  SimCity_Classic_v2.00/Files/MCGA/FEURMCGA.PGF                  graphics set
+classic/FEURMONO.PGF         40199  e3dbda09710bfb2d3f02897294c47757  SimCity_Classic_v2.00/Files/MONO/FEURMONO.PGF                  graphics set
+classic/FEUR_MSG.PTF          5099  bb755f71dea705b0aec4c204c1285d82  SimCity_Classic_v2.00/Files/DATA/FEUR_MSG.PTF                  game text
+classic/FUSACEGA.PGF         84791  73a46426167d18780202a8d3d12c32ff  SimCity_Classic_v2.00/Files/CEGA/FUSACEGA.PGF                  graphics set
+classic/FUSAMCGA.PGF         44688  50974093e75e063c1074bf1d3d0f9d98  SimCity_Classic_v2.00/Files/MCGA/FUSAMCGA.PGF                  graphics set
+classic/FUSAMONO.PGF         35501  e1c16b89d21c491d9f1fd18021ffba69  SimCity_Classic_v2.00/Files/MONO/FUSAMONO.PGF                  graphics set
+classic/FUSA_MSG.PTF          5346  5e1a554dbc0662309a0bac19793b4bbd  SimCity_Classic_v2.00/Files/DATA/FUSA_MSG.PTF                  game text
+classic/GM1.BNK              23907  3e504e9356643dcab5675417da2134d6  SimCity_Classic_v2.00/Files/GM1.BNK                            music and its instruments
+classic/GM2.BNK              24273  ad44f792b94e736274eab433b10881bf  SimCity_Classic_v2.00/Files/GM2.BNK                            music and its instruments
+classic/HONK.VOC              5636  25c70d97e926051d642c544c4aa60be1  SimCity_Classic_v2.00/Files/DATA/HONK.VOC                      Sound Blaster sound
+classic/MANGO.VOC            16279  c5db292445161113e533666292fb6152  SimCity_Classic_v2.00/Files/DATA/MANGO.VOC                     Sound Blaster sound
+classic/MAXIS.CIM            67557  f72d088903d12d48a971394d8189d786  SimCity_Classic_v2.00/Files/MAXIS.CIM                          full-screen picture
+classic/MCGADAT.PGF          41671  7676d3dd9ef51761047d79c214cb9c3f  SimCity_Classic_v2.00/Files/MCGA/MCGADAT.PGF                   256-colour art
+classic/MCGANTRO.PPF         25219  99493096a713f2ffa36a6b1c145b6ffc  SimCity_Classic_v2.00/Files/MCGA/MCGANTRO.PPF                  redrawn screens
+classic/MCGASCEN.PPF         10680  4c335fb7dd67c7b58802abf5bc89fc30  SimCity_Classic_v2.00/Files/MCGA/MCGASCEN.PPF                  redrawn screens
+classic/MCGATBAR.PGF          1042  348b75608a341837ba91d7f0a072b6e3  SimCity_Classic_v2.00/Files/MCGA/MCGATBAR.PGF                  terrain editor toolbar
+classic/MEDICEGA.PGF        109931  211ac77fdcef18589b2e190c28cefde6  SimCity_Classic_v2.00/Files/CEGA/MEDICEGA.PGF                  graphics set
+classic/MEDIMCGA.PGF         52235  f2bdd5a812c22184e8095c6da28ff972  SimCity_Classic_v2.00/Files/MCGA/MEDIMCGA.PGF                  graphics set
+classic/MEDIMONO.PGF         44359  748a5f0517d6700908bfa4d6a77e4c7a  SimCity_Classic_v2.00/Files/MONO/MEDIMONO.PGF                  graphics set
+classic/MEDI_MSG.PTF          4885  339fafb15acc8e5ccf9854cfbc5fc3b5  SimCity_Classic_v2.00/Files/DATA/MEDI_MSG.PTF                  game text
+classic/MESSAGE.PTF           4885  ca29b859e6c3e026bf6433ea22ea17d4  SimCity_Classic_v2.00/Files/DATA/MESSAGE.PTF                   game text
+classic/MONONTRO.PPF         13913  d787ba6fedf1815c3acfbcbc57cd4aaf  SimCity_Classic_v2.00/Files/MONO/MONONTRO.PPF                  redrawn screens
+classic/MONOSCEN.PPF         14287  25abe3a178e4252391ed9ba5e28b987c  SimCity_Classic_v2.00/Files/MONO/MONOSCEN.PPF                  redrawn screens
+classic/MONOTBAR.PGF           518  849e2a937ebc0eb9a0e88399e9850dc8  SimCity_Classic_v2.00/Files/MONO/MONOTBAR.PGF                  terrain editor toolbar
+classic/MOONCEGA.PGF         86739  6d4e5d8642c4c46c962857597fa610fe  SimCity_Classic_v2.00/Files/CEGA/MOONCEGA.PGF                  graphics set
+classic/MOONMCGA.PGF         42550  c21cc0c4b20c2e7727718279acc16101  SimCity_Classic_v2.00/Files/MCGA/MOONMCGA.PGF                  graphics set
+classic/MOONMONO.PGF         37420  d14544561f538cde777fe0a863b6ee7d  SimCity_Classic_v2.00/Files/MONO/MOONMONO.PGF                  graphics set
+classic/MOON_MSG.PTF          5372  71418454786a10e9bd707846d4054095  SimCity_Classic_v2.00/Files/DATA/MOON_MSG.PTF                  game text
+classic/PLOP.VOC              1422  fa0c67c6ea811822b01b969a5753919f  SimCity_Classic_v2.00/Files/DATA/PLOP.VOC                      Sound Blaster sound
+classic/POLICE.VOC           14294  23fbdd3b85cf599d2b742ccc176fc91d  SimCity_Classic_v2.00/Files/DATA/POLICE.VOC                    Sound Blaster sound
+classic/POSTCARD.CIM         15341  194b271abc8fdc7d04fe6c0a0158d624  SimCity_Classic_v2.00/Files/POSTCARD.CIM                       full-screen picture
+classic/SCTUNE.XMI            9788  11e7940db31e705b1f53d135291e5e1d  SimCity_Classic_v2.00/Files/DATA/SCTUNE.XMI                    music and its instruments
+classic/SIMTIMBR.AD           3622  ee4b2cfaca030925af0e05911515c432  SimCity_Classic_v2.00/Files/DATA/SIMTIMBR.AD                   music and its instruments
+classic/SIMTIMBR.OPL          5591  99c441ba565ac1c9e19680f43d2cfae4  SimCity_Classic_v2.00/Files/DATA/SIMTIMBR.OPL                  music and its instruments
+classic/TOOTIT.VOC           14191  4e458da37ce570a12bb1e5227ea59c88  SimCity_Classic_v2.00/Files/DATA/TOOTIT.VOC                    Sound Blaster sound
+classic/WESTCEGA.PGF         91403  137e991f3f6f5605f4228f1eb465098a  SimCity_Classic_v2.00/Files/CEGA/WESTCEGA.PGF                  graphics set
+classic/WESTMCGA.PGF         45023  8fe9ca90d34b8757c1ce20fc58d89bca  SimCity_Classic_v2.00/Files/MCGA/WESTMCGA.PGF                  graphics set
+classic/WESTMONO.PGF         33010  e4c1a339571a3b3875f3337ff4da967e  SimCity_Classic_v2.00/Files/MONO/WESTMONO.PGF                  graphics set
+classic/WEST_MSG.PTF          5091  d5f40022961cf344485b3ac5e0d66c60  SimCity_Classic_v2.00/Files/DATA/WEST_MSG.PTF                  game text
+v102/CEGADAT.PGF             90292  17aa7e81dfaed6ab7611e6fc1b40afc6  SimCity_v1.02/Extracted_Files/CEGADAT.PGF                      v1.02 art (green monster)
+v102/CGADAT.PGF              18744  b46aa861d9acb8c3f7b4b39a3e3ec345  SimCity_v1.02/Extracted_Files/CGADAT.PGF                       v1.02 art (green monster)
+v102/MONODAT.PGF             36601  f16d182980004aef31adadee01c14acb  SimCity_v1.02/Extracted_Files/MONODAT.PGF                      v1.02 art (green monster)
+v102/SEGADAT.PGF             35264  21cf55ef44d04fac61b446baddde8863  SimCity_v1.02/Extracted_Files/SEGADAT.PGF                      v1.02 art (green monster)
+v102/SOUNDDAT.V4             26002  a955b66b8a046a734b7d8184033f3d82  SimCity_v1.02/Extracted_Files/SOUNDDAT.V4                      v1.02 sounds (different monster sound)
+v102/TDYDAT.PGF              31584  e8952bdc2626bc7ca4139798bebc5f4d  SimCity_v1.02/Extracted_Files/TDYDAT.PGF                       v1.02 art (green monster)
+v110/ASIACEGA.PGF           102144  31195b5cd590566ea23f95c9b099c4b9  SimCity_v1.10/Files/CEGA/ASIACEGA.PGF                          v1.10's version of the graphics set
+v110/ASIAMCGA.PGF            44612  82d90ac10bc7423a816723cb97cf1e08  SimCity_v1.10/Files/mcga/asiamcga.pgf                          v1.10's version of the graphics set
+v110/ASIASEGA.PGF            35829  585b21474d2acc553639538dec6db8e2  SimCity_v1.10/Files/sega/asiasega.pgf                          graphics sets for EGA 320x200 (only in v1.10)
+v110/ASIA_SND.PSF            14206  1f3e16ae4aa303f8c44707c971d6bfeb  SimCity_v1.10/Files/DATA/ASIA_SND.PSF                          each graphics set's own sounds (only in v1.10)
+v110/FEURCEGA.PGF           110866  821b9bc4b933ceac8cbddb33473e22e9  SimCity_v1.10/Files/CEGA/FEURCEGA.PGF                          v1.10's version of the graphics set
+v110/FEURMCGA.PGF            50125  13aedf3e7a31be24d594d67f924520bc  SimCity_v1.10/Files/mcga/feurmcga.pgf                          v1.10's version of the graphics set
+v110/FEURSEGA.PGF            43681  d5519fe5ee552c50e634838d49d44d1f  SimCity_v1.10/Files/sega/feursega.pgf                          graphics sets for EGA 320x200 (only in v1.10)
+v110/FEUR_MSG.PTF             5105  91483f45988f18aa15c33f696123a4ea  SimCity_v1.10/Files/DATA/FEUR_MSG.PTF                          v1.10's version of the set's messages
+v110/FEUR_SND.PSF            15537  74adc55fa51f7e4cabbda1ce3b3dc313  SimCity_v1.10/Files/DATA/FEUR_SND.PSF                          each graphics set's own sounds (only in v1.10)
+v110/FUSACEGA.PGF            86119  93cfe75a74d67b2a20610ebe59dac3aa  SimCity_v1.10/Files/CEGA/FUSACEGA.PGF                          v1.10's version of the graphics set
+v110/FUSAMCGA.PGF            44705  bec092c91ea5a9bdd139fd2edc176bd8  SimCity_v1.10/Files/mcga/fusamcga.pgf                          v1.10's version of the graphics set
+v110/FUSASEGA.PGF            34965  15f06a6fed90d06a3fb10e5545896eb6  SimCity_v1.10/Files/sega/fusasega.pgf                          graphics sets for EGA 320x200 (only in v1.10)
+v110/FUSA_SND.PSF            14538  f5201d51674608d1fb480b077e1d0f7a  SimCity_v1.10/Files/DATA/FUSA_SND.PSF                          each graphics set's own sounds (only in v1.10)
+v110/MCGANTRO.PPF            21955  6c5b5ce3008d2b2206b675cab9ad2c4c  SimCity_v1.10/Files/mcga/mcgantro.ppf                          older 256-colour screens
+v110/MCGASCEN.PPF            10772  7e7d75a1cc8f8e8b98d641a732b22adb  SimCity_v1.10/Files/mcga/mcgascen.ppf                          older 256-colour screens
+v110/MEDICEGA.PGF           110468  2c9ef5d7aaa982e3bb2d6a3c3a80d508  SimCity_v1.10/Files/CEGA/MEDICEGA.PGF                          v1.10's version of the graphics set
+v110/MEDISEGA.PGF            45383  1074991471b75bb18dcba117a6a52e4d  SimCity_v1.10/Files/sega/medisega.pgf                          graphics sets for EGA 320x200 (only in v1.10)
+v110/MEDI_SND.PSF            15776  63363cb8e35c6b134b9e152f36e0ad0d  SimCity_v1.10/Files/DATA/MEDI_SND.PSF                          each graphics set's own sounds (only in v1.10)
+v110/MOONCEGA.PGF            86744  69f68f868cb967bd2383899af99bc4af  SimCity_v1.10/Files/CEGA/MOONCEGA.PGF                          v1.10's version of the graphics set
+v110/MOONMCGA.PGF            42566  cdd9a2424c8ded8eb1cd137c97a87162  SimCity_v1.10/Files/mcga/moonmcga.pgf                          v1.10's version of the graphics set
+v110/MOONSEGA.PGF            35476  658a2c3f9f514eb81dccf87fe384c956  SimCity_v1.10/Files/sega/moonsega.pgf                          graphics sets for EGA 320x200 (only in v1.10)
+v110/MOON_MSG.PTF             5374  d24c417b44787033f6292f321c76f30c  SimCity_v1.10/Files/DATA/MOON_MSG.PTF                          v1.10's version of the set's messages
+v110/MOON_SND.PSF            17783  ff01e0cc531ddf4c6cd53fbbac9909ac  SimCity_v1.10/Files/DATA/MOON_SND.PSF                          each graphics set's own sounds (only in v1.10)
+v110/WESTCEGA.PGF            92882  623d4063454b7e4300187e156e5f00c2  SimCity_v1.10/Files/CEGA/WESTCEGA.PGF                          v1.10's version of the graphics set
+v110/WESTMCGA.PGF            45020  150d2bb87139e91a01106789c30908d1  SimCity_v1.10/Files/mcga/westmcga.pgf                          v1.10's version of the graphics set
+v110/WESTSEGA.PGF            36893  2c8e20783cdd9961c4e7bd4da601d468  SimCity_v1.10/Files/sega/westsega.pgf                          graphics sets for EGA 320x200 (only in v1.10)
+v110/WEST_SND.PSF            16160  48fd5e79bbc328da13948e6f786a4df0  SimCity_v1.10/Files/DATA/WEST_SND.PSF                          each graphics set's own sounds (only in v1.10)

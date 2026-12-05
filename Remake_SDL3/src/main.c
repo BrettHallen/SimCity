@@ -254,12 +254,30 @@ static void save_options(void) {
     cfg.sounds = SoundOn; cfg.disasters = DisastersOn; cfg.music = playing;
     show_message(config_write(&cfg, iniPath) ? "Options saved in simcity.ini." : "simcity.ini could not be written.");
 }
-static void ask_load(void) { SDL_ShowOpenFileDialog(dialog_done, (void *)(intptr_t)DLG_LOAD, win, cityFilter, 2, NULL, false); }
+static const char *ini_relative(const char *g);
+/* the saves folder from simcity.ini, made if missing; NULL if there is none */
+static const char *saves_dir(void) {
+    static char p[2300];
+    const char *d = ini_relative(cfg.saves);
+    if (!d) return NULL;
+    char *cwd = d[0] == '/' || d[0] == '\\' || d[1] == ':' ? NULL : SDL_GetCurrentDirectory();   /* the dialogs want a full path */
+    snprintf(p, sizeof p, "%s%s", cwd ? cwd : "", d);
+    SDL_free(cwd);
+    size_t n = strlen(p);
+    while (n > 1 && (p[n - 1] == '/' || p[n - 1] == '\\')) p[--n] = 0;
+    if (!SDL_CreateDirectory(p)) { SDL_Log("Cannot make %s: %s", p, SDL_GetError()); return NULL; }
+    strcat(p, "/");
+    return p;
+}
+static void ask_load(void) { SDL_ShowOpenFileDialog(dialog_done, (void *)(intptr_t)DLG_LOAD, win, cityFilter, 2, saves_dir(), false); }
 static void ask_save(void) {
     static char name[40];
     snprintf(name, sizeof name, "%s.cty", CityName[0] ? CityName : "CITY");
     for (char *c = name; *c; c++) if (strchr("/\\:*?\"<>|", *c)) *c = '-';
-    SDL_ShowSaveFileDialog(dialog_done, (void *)(intptr_t)DLG_SAVE, win, cityFilter, 1, name);
+    static char path[2400];
+    const char *d = saves_dir();
+    snprintf(path, sizeof path, "%s%s", d ? d : "", name);
+    SDL_ShowSaveFileDialog(dialog_done, (void *)(intptr_t)DLG_SAVE, win, cityFilter, 1, path);
 }
 /* the name and level box, for a new city or from the terrain editor */
 static void open_name(bool fresh) {
@@ -807,7 +825,10 @@ static void draw(void) {
     ui_fill(0, 0, CW, CH, BLACK);
     switch (screen) {
     case SCR_LOGO: ui_blit(&as.logo, (CW - as.logo.w) / 2, (CH - as.logo.h) / 2); break;
-    case SCR_TITLE: ui_blit(&as.intro, 0, screen_y(&as.intro)); break;
+    case SCR_TITLE:
+        ui_blit(&as.intro, 0, screen_y(&as.intro));
+        if (SDL_GetTicks() < messageUntil) ui_text(8, CH - 18, LGREY, "%s", message);
+        break;
     case SCR_SCENARIO: ui_blit(&as.scenario, 0, screen_y(&as.scenario)); ui_text(8, CH - 18, LGREY, "Esc: back  %s", message); break;
     case SCR_LEVEL:
         ui_blit(&as.intro, 0, screen_y(&as.intro));
@@ -1075,6 +1096,7 @@ static void SDLCALL folder_done(void *user, const char *const *files, int filter
     SDL_SetAtomicInt(&dlgReady, files && files[0] ? 1 : 2);
 }
 static bool load_start(char *e) {
+    if (cfg.best) cfg.opt.mode = files_find(&fs, "CVGANTRO.PPF") ? GFX_VGA : GFX_CEGA;     /* VGA needs Classic's 640x480 title */
     if (assets_load(&as, &fs, &cfg.opt, e, sizeof err)) return true;
     Options o = cfg.opt;                                /* the INI asks for art this copy lacks: try the plain set, then EGA */
     o.set = SET_BASE;
@@ -1100,9 +1122,9 @@ static void find_ini(void) {
     }
     strcpy(iniPath, p[3]);
 }
-static const char *ini_game(void) {
+static const char *ini_relative(const char *g) {
     static char p[2200];
-    const char *g = cfg.game, *cut = iniPath;
+    const char *cut = iniPath;
     if (!*g) return NULL;
     if (g[0] == '/' || g[0] == '\\' || g[1] == ':') return g;
     for (const char *s = iniPath; *s; s++) if (*s == '/' || *s == '\\') cut = s + 1;
@@ -1125,7 +1147,7 @@ static void remember_game(const char *p) {
 static bool find_game(const char *arg, bool interactive, bool choose) {
     if (arg && !choose) return try_path(arg);                      /* an explicit path is never replaced by another one */
     if (!choose && try_path(SDL_getenv("SIMCITY_PATH"))) return true;
-    if (!choose && try_path(ini_game())) return true;
+    if (!choose && try_path(ini_relative(cfg.game))) return true;
     char *rf = pref_file("game_path.txt");
     size_t n;
     uint8_t *d = rf ? read_whole_file(rf, &n) : NULL;
@@ -1229,7 +1251,7 @@ int main(int argc, char **argv) {
     }
     SDL_Log("Options file: %s", iniPath);
     if (warn[0]) SDL_Log("%s", warn);
-    if (gfx >= 0) cfg.opt.mode = gfx;
+    if (gfx >= 0) { cfg.opt.mode = gfx; cfg.best = false; }
     if (gset >= 0) cfg.opt.set = gset;
     if (snd >= 0) cfg.opt.sound = snd;
     if (panel) cfg.panel = true;

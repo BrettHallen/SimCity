@@ -27,7 +27,10 @@ The menus change the same options, and System > Save options writes them back. C
 
 - Modes: `ega`, `vga`, `mcga`, `ega-low`, `tandy`, `cga`, `mono`. Low-resolution art is drawn at double size.
 - Sets: asia, medieval, west, future-usa, future-europe, moon (not in CGA).
+- `graphics = best` (the default) starts in VGA 640x480 when your copy has Classic's VGA title, otherwise EGA. G works on the title
+  screen too, and the title screen always shows the current mode.
 - Sounds: v1.07, v1.02, Sound Blaster (Classic VOC files), PC speaker. Music is Classic's, through an approximate FM synth.
+- Saves: Load city and Save city open in the `saves =` folder, relative to `simcity.ini`. The repo's INI uses `../saves` (the `saves` folder at the top of the repo). Git ignores it.
 - Windows: `layout = original` gives the DOS game's movable Edit, Maps and Graphs windows. `layout = panel` gives one large city view with a
   side panel (also Windows > Side panel). `animation` (`frequent` or `slow`) and `animate_all` (`on` or `off`) match the original's Frequent animation and Animate all.
 

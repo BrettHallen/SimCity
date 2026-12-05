@@ -9,7 +9,8 @@ static const char *const layouts[] = {"original", "panel", NULL}, *const anims[]
 static const char *const screens[] = {"original", "classic", NULL}, *const onoff[] = {"off", "on", NULL};
 void config_defaults(Config *c) {
     memset(c, 0, sizeof *c);
-    c->sounds = c->disasters = c->anim_all = true;
+    c->sounds = c->disasters = c->anim_all = c->best = true;
+    strcpy(c->saves, "saves");
 }
 static char *trim(char *s) {
     while (isspace((unsigned char)*s)) s++;
@@ -36,12 +37,13 @@ bool config_read(Config *c, const char *path, char *warn, size_t warnlen) {
         *eq = 0;
         char *key = trim(s), *val = trim(eq + 1), low[32];
         if (!strcmp(key, "game")) { snprintf(c->game, sizeof c->game, "%s", val); continue; }
+        if (!strcmp(key, "saves")) { snprintf(c->saves, sizeof c->saves, "%s", val); continue; }
         size_t i = 0;
         for (; val[i] && i < sizeof low - 1; i++) low[i] = (char)tolower((unsigned char)val[i]);
         low[i] = 0;
         int v = -1;
         bool known = true;
-        if (!strcmp(key, "graphics"))           { if ((v = key_index(gfx_key, low)) >= 0) c->opt.mode = v; }
+        if (!strcmp(key, "graphics"))           { c->best = !strcmp(low, "best"); if (c->best) v = 0; else if ((v = key_index(gfx_key, low)) >= 0) c->opt.mode = v; }
         else if (!strcmp(key, "graphics_set"))  { if ((v = key_index(set_key, low)) >= 0) c->opt.set = v; }
         else if (!strcmp(key, "set_source"))    { if ((v = key_index(sources, low)) >= 0) c->opt.sets_v110 = v; }
         else if (!strcmp(key, "monster"))       { if ((v = key_index(monsters, low)) >= 0) c->opt.green_monster = v; }
@@ -71,8 +73,10 @@ bool config_write(const Config *c, const char *path) {
     fputs("; Options for the SimCity remake. Text after a ; is a comment.\n"
           "; 'Save options' in the System menu rewrites this file.\n\n[files]\n"
           "; Folder or disk image with your own copy of the game. A relative path starts from this file's folder.\n", f);
-    fprintf(f, "game = %s\n\n[graphics]", c->game);
-    choice(f, "graphics", gfx_key, c->opt.mode, "Graphics mode");
+    fprintf(f, "game = %s\n\n; Folder where Load city and Save city start. A relative path starts from this file's folder. It is made if missing\nsaves = %s\n\n[graphics]", c->game, c->saves);
+    fputs("\n; Graphics mode to start in. best is VGA 640x480 if your copy has it, else EGA. G or the Graphics menu change it while you play\n; choices: best", f);
+    for (int i = 0; gfx_key[i]; i++) fprintf(f, ", %s", gfx_key[i]);
+    fprintf(f, "\ngraphics = %s\n", c->best ? "best" : gfx_key[c->opt.mode]);
     choice(f, "graphics_set", set_key, c->opt.set, "Graphics set (not available in cga)");
     choice(f, "set_source", sources, c->opt.sets_v110, "Which version of the graphics sets to use");
     choice(f, "monster", monsters, c->opt.green_monster, "Monster: red is v1.07, green is v1.02 (standard graphics only, not in mcga)");

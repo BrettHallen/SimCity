@@ -1,16 +1,22 @@
 # Original game data is copyrighted: keep it local, never commit it.
-Original_IBM/
-*.IMA
-*.ima
-*.PGF
-*.PPF
-*.PSN
-*.PSF
-*.V4
-*.CTY
-*.cty
-extracted/
+Original_IBM/SimCity_v1.02
+Original_IBM/SimCity_v1.07
+Original_IBM/SimCity_v1.10
+Original_IBM/SimCity_Classic_v2.00
+#*.IMA
+#*.ima
+#*.PGF
+#*.PPF
+#*.PSN
+#*.PSF
+#*.V4
+#*.CTY
+#*.cty
+#extracted/
 .DS_Store
+
+# Your saved cities
+saves/
 
 # Build output
 build/
@@ -20,22 +26,22 @@ __pycache__/
 *.pyc
 
 # Generated images, sounds and binaries can contain game art or code
-*.NEX
-*.nex
-*.bin
-*.rel
+#*.NEX
+#*.nex
+#*.bin
+#*.rel
 *.png
 *.wav
-*.voc
-*.VOC
-*.xmi
-*.XMI
-*.ptf
-*.PTF
-*.cim
-*.CIM
-*.zip
-*.ZIP
-*.EXE
-*.exe
-lst*/
+#*.voc
+#*.VOC
+#*.xmi
+#*.XMI
+#*.ptf
+#*.PTF
+#*.cim
+#*.CIM
+#*.zip
+#*.ZIP
+#*.EXE
+#*.exe
+#lst*/
